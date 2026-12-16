@@ -1,0 +1,138 @@
+/* Variation 2: quiet serif single column, rust links */
+:root {
+  --bg: #ffffff;
+  --text: #1c1a19;
+  --muted: #5f5955;
+  --faint: #9a938d;
+  --hairline: #ece8e4;
+  --link: #c44714;
+  --link-line: rgba(196, 71, 20, 0.35);
+  --tag-bg: #f4f1ee;
+  --band: #1b1612;
+  --serif: "Iowan Old Style", "Charter", "Georgia", "Times New Roman", serif;
+  --mono: "Fragment Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+:root[data-theme="dark"] {
+  --bg: #141315;
+  --text: #ece8e3;
+  --muted: #b3ada7;
+  --faint: #7d7771;
+  --hairline: #2a282b;
+  --link: #e8925a;
+  --link-line: rgba(232, 146, 90, 0.4);
+  --tag-bg: #232125;
+  --band: #0d0c0d;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background 200ms ease, color 200ms ease;
+}
+p { margin: 0 0 22px; }
+a { color: inherit; }
+img { display: block; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 3px; }
+
+.page { max-width: 640px; margin: 0 auto; padding: 56px 24px 64px; }
+
+/* Header */
+.head { display: flex; align-items: center; gap: 22px; margin-bottom: 40px; }
+.who { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.who-photo { width: 40px; height: 40px; border-radius: 999px; object-fit: cover; box-shadow: 0 0 0 1px var(--hairline); }
+.head-nav { display: flex; gap: 18px; }
+.head-nav a, .who span { text-decoration: none; transition: color 160ms ease; }
+.head-nav a:hover { color: var(--link); }
+.theme { margin-left: auto; display: flex; align-items: center; gap: 4px; color: var(--faint); }
+.theme button {
+  font: inherit;
+  color: var(--faint);
+  background: none;
+  border: 0;
+  padding: 2px 2px;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+.theme button:hover { color: var(--text); }
+.theme button[aria-pressed="true"] { color: var(--text); }
+
+/* Prose links */
+main a:not(.band-links a) {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: var(--link-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 160ms ease;
+}
+main a:not(.band-links a):hover { text-decoration-color: var(--link); }
+.fav-link { white-space: nowrap; }
+.fav { display: inline-block; width: 0.95em; height: 0.95em; margin-right: 0.28em; vertical-align: -0.12em; border-radius: 4px; box-shadow: 0 0 0 1px var(--hairline); }
+
+/* Built list: name on the left, what it does on the right */
+.work { margin: 0 0 36px; }
+.work-row { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 8px 0; }
+.work dt { margin: 0; }
+.work dd { margin: 0; color: var(--muted); }
+.plain { color: var(--text); }
+.tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 20px;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag-live { color: var(--link); }
+
+/* Band: dark panel with mono links */
+.band { position: relative; height: 150px; margin: 8px 0 18px; overflow: hidden; background: var(--band); }
+.band-photo {
+  position: absolute;
+  inset: 0;
+  opacity: 0.32;
+  background: radial-gradient(#e8925a 1.2px, transparent 1.3px) 0 0 / 16px 16px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 80%);
+  mask-image: linear-gradient(90deg, transparent 20%, #000 80%);
+}
+.band-links {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+.band-links a { color: #fff; text-decoration: none; transition: color 160ms ease; }
+.band-links a:hover { color: #f3a66a; }
+
+.foot { margin: 0; font-size: 14px; color: var(--faint); }
+
+/* Phone */
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .page { padding: 28px 20px 48px; }
+  .head { gap: 14px; margin-bottom: 30px; flex-wrap: wrap; }
+  .who span { font-weight: 600; }
+  .head-nav { order: 3; width: 100%; }
+  .work-row { grid-template-columns: 1fr; gap: 2px; padding: 10px 0; }
+  .band { height: 150px; }
+}

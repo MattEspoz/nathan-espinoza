@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Nathan Espinoza</title>
+  <meta name="description" content="Nathan Espinoza is a growth engineer and app developer in Toronto, building NovaScan." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script>
+    (function () {
+      try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="v2.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="head">
+      <a class="who" href="./" aria-label="Nathan Espinoza, Home">
+        <img class="who-photo" src="assets/profile.png" alt="" width="40" height="40">
+        <span>Nathan Espinoza</span>
+      </a>
+      <nav class="head-nav" aria-label="Sections">
+        <a href="#built">Projects</a>
+        <a href="#elsewhere">Contact</a>
+      </nav>
+      <div class="theme" role="group" aria-label="Theme">
+        <button type="button" data-set-theme="light">Light</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-set-theme="dark">Dark</button>
+      </div>
+    </header>
+
+    <main>
+      <p>Currently, I'm earning my master's in computer science and building
+        <a class="fav-link" href="https://www.novascan.app/" target="_blank" rel="noopener noreferrer"><img class="fav" src="assets/novascan-icon.png" alt="" width="16" height="16">NovaScan</a>,
+        a card scanner that turns binders into a searchable inventory for card shops, shows and fans. I founded it, code it and grow it.</p>
+
+      <p>Formerly, I was a growth engineer at
+        <a class="fav-link" href="https://cloverlabs.ai/" target="_blank" rel="noopener noreferrer"><img class="fav" src="assets/clover-icon.png" alt="" width="16" height="16">Clover Labs</a>,
+        where I helped the product find its next users and keep the ones it already had. Before that, I earned an honours degree in kinesiology, studying exercise, nutrition and pathology, until computer science pulled me in.</p>
+
+      <p>Build the thing, then grow it. Owning a product taught me that growth isn't a campaign you run later. It's part of how you design, code and decide what to build next.</p>
+
+      <p id="built">Below are some other things I've built:</p>
+
+      <dl class="work">
+        <div class="work-row">
+          <dt><a href="https://www.novascan.app/" target="_blank" rel="noopener noreferrer">NovaScan</a> <span class="tag tag-live">Live</span></dt>
+          <dd>TCG card binder digitizer. Scan a binder and get a searchable inventory.</dd>
+        </div>
+        <div class="work-row">
+          <dt><span class="plain">Lego Scanner</span> <span class="tag">In Progress</span></dt>
+          <dd>Tracker, scanner and Lego set builder.</dd>
+        </div>
+        <div class="work-row">
+          <dt><span class="plain">Pluma Study</span> <span class="tag">Retired</span></dt>
+          <dd>Generates flash cards and quizzes for studying.</dd>
+        </div>
+      </dl>
+
+      <section class="band" id="elsewhere" aria-label="Elsewhere">
+        <div class="band-photo" aria-hidden="true"></div>
+        <nav class="band-links">
+          <a data-social="x" href="https://x.com/" target="_blank" rel="noopener noreferrer">X.com</a>
+          <span aria-hidden="true">/</span>
+          <a data-social="linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span aria-hidden="true">/</span>
+          <a href="https://www.novascan.app/" target="_blank" rel="noopener noreferrer">NovaScan</a>
+        </nav>
+      </section>
+
+      <p class="foot">Toronto, Canada. Updated <span id="updated"></span>.</p>
+    </main>
+  </div>
+
+  <script>
+    // Social links: put Nathan's profile URLs here and every X and LinkedIn link updates.
+    const SOCIAL = { x: "https://x.com/", linkedin: "https://www.linkedin.com/" };
+    document.querySelectorAll("[data-social]").forEach((a) => { if (SOCIAL[a.dataset.social]) a.href = SOCIAL[a.dataset.social]; });
+
+    document.getElementById("updated").textContent =
+      new Date().toLocaleDateString("en-CA", { month: "long", year: "numeric" });
+
+    const root = document.documentElement;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    function setTheme(theme) {
+      if (theme === "dark") root.dataset.theme = "dark"; else delete root.dataset.theme;
+      document.querySelectorAll("[data-set-theme]").forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.setTheme === theme)));
+      meta.setAttribute("content", theme === "dark" ? "#141315" : "#ffffff");
+      try { localStorage.setItem("theme", theme); } catch (e) {}
+    }
+    setTheme(root.dataset.theme === "dark" ? "dark" : "light");
+    document.querySelectorAll("[data-set-theme]").forEach((b) =>
+      b.addEventListener("click", () => setTheme(b.dataset.setTheme)));
+  </script>
+</body>
+</html>
